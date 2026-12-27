@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Predator · 01 · The briefing</title><link rel="icon" href="data:,"><style>
+:root{font:16px Bahnschrift,"Segoe UI",Arial,sans-serif;color:#fffbef;background:#050a0c;--gold:#ffdb88;--red:#ff4d39;--fade:#b0c1c4;--tiny:clamp(11px,.87vw,17px)}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:100%;height:100%;user-select:none}
+[hidden]{display:none!important}
+#app,canvas,#shade,#hud,#panel,#veil{position:absolute;inset:0;width:100%;height:100%}
+canvas{display:block;filter:contrast(1.095) saturate(.956);touch-action:none}
+#shade{pointer-events:none;background:radial-gradient(ellipse at center,#0000 41%,#050b1080 105%)}
+#hud{pointer-events:none;text-shadow:0 2px 3px #000,0 0 14px #0006}
+button,input{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;padding:0;text-align:left}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover{color:white}
+.meta,kbd{font:600 var(--tiny) Consolas,monospace;letter-spacing:.139em;text-transform:uppercase}
+kbd{display:inline-block;color:#fff;padding:.24em .5em;border:1px solid #c5d1d48c;background:#08101471;border-radius:3px;letter-spacing:.035em;text-align:center;min-width:1.84em}
+#panel{background:linear-gradient(90deg,#050d15e8,#060c14a3 33%,#09121d0c 87%),linear-gradient(0deg,#030913a9,transparent 50%);display:flex;align-items:center;padding:5vh 7vw 8vh;overflow:auto}
+#panel.pause{background:linear-gradient(90deg,#030a11f4,#07121bcf 63%,#0004);backdrop-filter:blur(5px)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(60px,min(11vw,17vh),204px)/1 Impact,"Arial Narrow",sans-serif;color:#f3f3e7;letter-spacing:-.015em;filter:drop-shadow(0 3px 6px #0007);transform:skew(-4deg);margin:.192em 0 .097em -.018em}
+h2{font-size:clamp(39px,min(6vw,10vh),115px);margin-bottom:.42em}
+.over{display:flex;align-items:center;gap:1.37em;letter-spacing:.262em}
+.dots{height:16px;width:18px;position:relative;display:inline-block}
+.dots:after{content:"";position:absolute;left:7px;top:0;background:var(--red);width:5px;height:5px;border-radius:50%;box-shadow:7px 12px var(--red),-7px 12px var(--red);filter:drop-shadow(0 0 6px #ff4632)}
+.gold{color:var(--gold)}
+.title{font-size:clamp(20px,2.15vw,44px);font-weight:500;letter-spacing:.012em;display:flex;align-items:center;gap:.76em}
+.title b{color:var(--gold);font-weight:600}
+.title i{width:1.66em;height:1px;display:inline-block;background:#d4e1d993}
+.summary{color:#d5dedd;max-width:min(460px,66vw);font:400 clamp(14px,1.1vw,20px)/1.5 "Segoe UI",Arial,sans-serif;margin:1em 0 2em}
+.btn{background:linear-gradient(90deg,#162129b5,transparent);color:#d0dcdc;font-size:clamp(16px,1.38vw,25px);padding:.72em 1.16em;border-left:3px solid #becbd555;width:100%;display:block;transition:.2s}
+.btn:hover,.btn.primary,.btn:focus{background:linear-gradient(90deg,#b636278c,#841f0f18);border-color:var(--red);color:white}
+.btn.primary:hover{background:linear-gradient(90deg,#d74332c4,#841f0f32)}
+.btn span{font:600 .86em Consolas;display:inline-block;width:2em;color:var(--gold)}
+.actions{display:grid;gap:.49em;width:min(350px,71vw)}
+.foot{display:flex;position:absolute;bottom:5.4%;left:7vw;gap:2.14em;color:#c3d0d1}
+.foot kbd,#keys kbd{margin-right:.63em}
+#task,#meter,#context,#target,#keys,#focus,#trip,#bar,#timing,#tip,#subtitle,#pause,#phase{position:absolute}
+#task{top:5.4%;left:3.9%;max-width:56%;border-left:3px solid var(--gold);padding:.14em 1em .24em 1.13em;background:linear-gradient(90deg,#05080544,transparent)}
+#goal{font-weight:600;font-size:clamp(18px,1.89vw,35px);margin:.28em 0 .21em}
+#how{font-size:clamp(13px,1.096vw,22px);line-height:1.4;max-width:39em}
+#pause{top:5.4%;right:4%;pointer-events:auto}
+#target{color:var(--gold);transform:translate(-50%,-50%);text-align:center;filter:drop-shadow(0 1px 3px #0009)}
+#target i{display:block;width:18px;height:18px;transform:rotate(45deg);border:2px solid currentColor;background:#0004;margin:auto}
+#target i:after{display:block;content:"";background:currentColor;margin:4.5px;width:5px;height:5px}
+#target.edge i{border-width:3px 3px 0 0;background:none}
+#target.edge i:after{display:none}
+#range{position:absolute;top:1.69em;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 clamp(12px,1.07vw,20px) Consolas}
+#focus{top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:5px;height:5px;background:white;box-shadow:0 0 0 1px #0005,0 0 9px #000b}
+#focus.active{background:#fff7b4;box-shadow:0 0 0 5px #ffca673b,0 0 0 7px var(--gold)}
+#keys{bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;gap:clamp(7px,1.14vw,21px);font-size:clamp(11px,.99vw,17px)}
+#subtitle,#tip,#timing{left:50%;transform:translateX(-50%);text-align:center}
+#tip{bottom:15.4%;width:max-content;max-width:84%;font-size:clamp(16px,1.37vw,27px);padding:.7em 1.32em;background:#071116c9;border-bottom:2px solid var(--gold)}
+#tip:empty,#subtitle:empty{display:none}
+#subtitle{bottom:12.5%;width:max-content;max-width:74%;padding:.56em 1em;background:#060e11b3;font:600 clamp(16px,1.36vw,27px)/1.34 "Segoe UI",Arial,sans-serif;white-space:pre-line}
+#trip{bottom:5.4%;left:4%;width:13vw}
+#meter{bottom:5.4%;right:4%;text-align:right}
+#speed{font-size:clamp(21px,1.96vw,38px);margin-top:.18em;font-weight:bold}
+#timing{bottom:28.8%;width:min(36vw,500px)}
+#track{position:relative;background:#081016cb;box-shadow:0 0 0 1px #ffffff5c;height:18px;margin:12px 0}
+#track span{position:absolute;background:#9cce6e;top:0;bottom:0;left:33%;width:34%}
+#track i{position:absolute;display:block;width:5px;top:-5px;bottom:-5px;background:#fff;box-shadow:0 1px 5px #000}
+#grip{height:4px;width:100%;background:#0009}
+#grip i{display:block;background:var(--gold);height:100%;transition:width .14s}
+#veil{pointer-events:none;background:#04090c;opacity:0}
+#settings{max-height:92vh;width:min(710px,84vw);overflow:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1.6em;padding:.72em 0;border-bottom:1px solid #ffffff2e;font-size:clamp(13px,1.02vw,20px);width:100%}
+.row input{width:36%;accent-color:#dd5c39}.row b{color:var(--gold)}.row kbd{margin-left:.42em}
+@media(max-width:1090px){#keys span:nth-child(4){display:none}#trip{width:11vw}}
+@media(max-width:855px){#keys span:nth-child(n+3){display:none}#task{max-width:74%}#trip{display:none}.title{font-size:18px}.summary{max-width:76vw}.foot{font-size:10px}#meter{bottom:4%}#subtitle{max-width:93%;bottom:17%}#timing{bottom:36%;width:59%}}
+@media(max-height:510px){.foot,#keys{display:none}.summary{font-size:13px;margin:.6em 0}h1{font-size:57px}.btn{padding:.48em 1em}#panel{align-items:flex-start}#timing{bottom:38%}}
+#hud.scene{box-shadow:inset 0 6.3vh #04070a,inset 0 -6.3vh #04070a;background:linear-gradient(0deg,#0004,transparent 31%,transparent 76%,#080e154a)}
+.scene #task,.scene #trip,.scene #meter,.scene #pause,.scene #focus{display:none}
+.scene #keys{bottom:1.44vh;font-size:clamp(10px,.87vw,16px)}
+.scene #keys kbd{font-size:.9em;padding:.14em .34em}
+.scene #subtitle{bottom:9.6vh;background:#0009}
+.scene #timing{bottom:auto;top:9.75vh;right:3.5vw;left:auto;transform:none;width:min(28vw,355px);background:#06101699;padding:.7em .9em}
+.scene #track{height:12px;margin:9px 0}
+.scene #cue{font-size:clamp(10px,.83vw,15px);letter-spacing:.08em}
+@media(max-height:620px){#settings .row{padding:.51em 0}#settings h2{font-size:36px}#settings{max-height:89vh}}
+#subtitle[data-voice]:not([data-voice=""])::before{content:attr(data-voice);font:600 .72em/1.1 Consolas,monospace;letter-spacing:.17em;text-transform:uppercase;display:block;margin:0 auto .34em;color:var(--gold);text-shadow:0 2px 3px #111}
+</style></head><body><main id="app">
+<div id="view"></div><div id="shade"></div>
+<div id="hud" hidden>
+<div id="task"><div id="section" class="meta gold"></div><div id="goal"></div><div id="how"></div></div>
+<button id="pause" class="meta"><kbd>P</kbd> Pause</button>
+<div id="target"><i></i><div id="range"></div></div><div id="focus"></div><div id="tip"></div>
+<div id="subtitle"></div><div id="keys"></div><div id="trip" class="meta"></div>
+<div id="meter"><div id="speedName" class="meta"></div><div id="speed"></div></div>
+<div id="timing" hidden><div class="meta" id="cue"></div><div id="track"><span></span><i></i></div><div id="grip"><i></i></div></div>
+</div>
+<div id="panel"><div class="meta over"><i class="dots"></i> Loading the coast</div></div><div id="veil"></div>
+</main><!-- bundle --></body></html>

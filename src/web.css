@@ -1,0 +1,20 @@
+.library{margin:0 0 1em;padding:.95em 1.1em;background:#0e2227c2;border-left:2px solid var(--gold);line-height:1.35;font-size:clamp(14px,1.04vw,18px)}
+.library .meta{margin-bottom:.4em}
+.library small{color:#b6c7c6}
+.libraryButtons{display:flex;flex-wrap:wrap;gap:.6em;margin:.72em 0}
+.library button{font:inherit;font-weight:600;border:1px solid #d8e4e47d;background:#192c30;padding:.54em .96em;color:white;cursor:pointer}
+.library button:first-child{color:#16252a;border-color:var(--gold);background:var(--gold)}
+.library button:hover{filter:brightness(1.16)}
+.library button:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}
+#sound-status[data-ready="true"]{color:#b8eeba}
+#settings{overscroll-behavior:contain}
+#panel:has(#settings){align-items:center;padding-top:5vh;padding-bottom:5vh}
+body[data-screen="briefing"] :is(#bars,#impact,#reticle,#scope,#optic,#progress,#statusNote){display:none}
+#panel{scrollbar-color:#8a9891 transparent}
+#panel a{color:inherit}
+@media(max-height:590px){#panel:has(#settings){padding-block:1vh}.library{padding:.72em}.library small{font-size:12px}}
+@media(max-width:575px){#panel h1{font-size:16.2vw}#panel{padding-inline:6vw}#panel .title{font-size:16px}#panel .summary{max-width:85vw}#settings{width:87vw}.row{gap:.8em}.row kbd{margin:.2em;padding:.15em .24em}#panel .actions{max-width:85vw;min-width:0;width:100%}#subtitle{width:max-content;max-width:90vw;font-size:15px}}
+
+
+.touch-note{display:none;color:#d9dedd;font-size:14px}
+@media(pointer:coarse),(max-width:575px){.touch-note{display:block}}

@@ -1,0 +1,55 @@
+
+#view{position:absolute;inset:0}
+#impact,#optic,#scope,#statusNote{position:absolute;pointer-events:none}
+#impact,#optic,#scope{inset:0}
+#impact{box-shadow:inset 0 0 21vh 4vh #a61d14;opacity:0}
+#optic{background:repeating-linear-gradient(180deg,transparent 0 2px,#03180829 2px 4px),radial-gradient(ellipse 53% 67%,transparent 49%,#05120788 82%,#020905 99%);mix-blend-mode:multiply}
+#scope{background:radial-gradient(ellipse 32% 53% at 39% 50%,transparent 91%,#010407ee 93%),radial-gradient(ellipse 32% 53% at 61% 50%,transparent 91%,#010407ee 93%);background-blend-mode:lighten;opacity:.65}
+#statusNote{font:600 14px Consolas;right:4%;top:12%;max-width:33%;text-align:right;color:var(--gold)}
+#progress{width:clamp(130px,15vw,254px);height:5px;background:#080c128a;position:absolute;top:56%;border:1px solid #ffffff3a;left:50%;transform:translateX(-50%)}
+#progress i{background:var(--gold);height:100%;display:block}
+#reticle{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);filter:drop-shadow(1px 1px 1px #060607)}
+#reticle:after,#reticle:before{position:absolute;inset:0;content:"";margin:auto;background:linear-gradient(to bottom,currentColor 0 24%,transparent 24% 76%,currentColor 76%);width:2px;height:100%}
+#reticle:after{transform:rotate(90deg)}
+#reticle.hit{color:#f86a46;transform:translate(-50%,-50%) rotate(45deg);width:37px;height:37px}
+#reticle.wait{color:#98e2a7}
+#panel .summary{max-width:30em;margin-bottom:1.36em}
+#panel #menuWrap{padding-bottom:1em}
+#panel #menuWrap .btn{padding-top:.613em;padding-bottom:.613em}
+#panel .actions{width:min(405px,80vw)}
+#panel.grid{background:linear-gradient(100deg,#03090ff7,#08141ee3 75%,#0a131dad);padding:5.2vh 6vw;align-items:flex-start}
+#route{width:100%;margin:auto}
+#route .mast{display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh}
+#route h2{font-size:clamp(32px,5.6vh,66px);margin-bottom:1.7vh}
+#chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.77vh,14px) 1.44vw}
+.leg{display:flex;align-items:center;gap:1.2em;background:linear-gradient(90deg,#1b2e399d,#10212c5c);border-left:2px solid #65747c77;padding:.83em 1em;min-height:5.68vh;font-size:clamp(13px,1.06vw,20px)}
+.leg .num{color:var(--gold);font:600 .923em Consolas;min-width:2ch}
+.leg .name{flex:1}
+.leg .count{font:500 .81em Consolas;color:#b9c7ca}
+.leg:hover,.leg:focus,.leg.active{background:linear-gradient(90deg,#b736248c,#511c1926);border-color:#ff563b}
+#levelJump{position:absolute;right:6%;bottom:6%;font-size:14px;color:#c3d1d4}
+#bars{position:absolute;bottom:3.8%;left:4%;width:min(16vw,192px);height:4px;background:#0007}
+#bars i{display:block;height:100%;background:#ebdab5}
+.scene #progress,.scene #reticle,.scene #bars,.scene #target,.scene #statusNote{display:none}
+#target.inRange{color:#a9ffc0}
+#focus{background:#fdfdf5}
+#levelText{font-size:clamp(20px,2vw,35px);margin-bottom:.4em;color:#ccdad9}
+#panel #settings .row{padding:.55em .4em}
+#panel #settings .row:hover{background:#18242d88}
+#panel #settings{max-height:85vh}
+#panel #settings h2{margin-bottom:.5em}
+#veil{z-index:3}
+#panel .back{font:600 clamp(13px,1.12vw,18px) Consolas;text-transform:uppercase;border:1px solid #71848b88;padding:.5em 1.3em}
+#panel .back:hover{border-color:var(--gold)}
+@media(max-width:900px){#chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.leg{padding:.67em .78em}.leg .count{display:none}#panel #menuWrap .btn{padding:.48em .84em}#panel #menuWrap .summary{max-width:66vw;margin:.75em 0}#panel .foot{bottom:3.1%}#bars{display:none}}
+@media(max-width:570px){#chapters{grid-template-columns:1fr}#panel #menuWrap{padding-bottom:2em}#task{max-width:80%}#panel .foot{display:none}#pause{font-size:0}#pause kbd{font-size:12px}}
+@media(max-height:625px){.foot{display:none}#panel #menuWrap .summary{font-size:13px;margin:.644em 0 .942em}#menuWrap h1{font-size:clamp(63px,14.34vh,92px)}#panel #menuWrap .btn{padding:.377em .857em}#panel .actions{gap:.34em}.leg{font-size:14px;padding:.6em .773em;gap:.9em}.leg .count{display:none}}
+
+.detail #target,.detail #focus,.detail #tip,.detail #reticle,.detail #bars,.detail #how,.detail #trip,.detail #speed,.detail #speedName,.detail #statusNote,.detail #goal,.detail #section{display:none}
+.detail #progress{top:90%;height:3px;background:#1c171682;border:0;width:15vw}
+.detail #progress i{opacity:.7}
+.closing{visibility:hidden}
+
+.detail #task,.detail #meter{display:none}
+.detail #keys{opacity:.75}
+@media(min-height:512px){.detail #progress{top:86%}}
