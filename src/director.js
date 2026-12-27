@@ -33,14 +33,14 @@ export function dialogueDirector(w){
  stick(marker,0xd5b470,V(0,.002,0),V(-.088,.067,-.05),.006,.013,14)
  marker.visible=false
  const lamp=animateLight(w.scene,0xffceaa,0,V(),5),rim=animateLight(w.scene,0x9acaea,0,V(),5)
- let saved=[],shot=null
+ let saved=[],shot=null,reaction=false
  const reset=()=>{
   if(!saved.length)return
   for(let [a,pt,rot,head,left,right,vis] of saved){
    a.position.copy(pt);a.rotation.copy(rot);a.userData.head.visible=head;a.visible=vis
    a.userData.chest.rotation.x=0;a.userData.arms[0].upper.visible=left;a.userData.arms[1].upper.visible=right
   }
-  saved=[];lamp.intensity=rim.intensity=0;shot=null;marker.visible=false
+  saved=[];lamp.intensity=rim.intensity=0;shot=null;reaction=false;marker.visible=false
  }
  function frame(cam,s,stage,now,grip){
   reset()
@@ -57,6 +57,8 @@ export function dialogueDirector(w){
    const over=cut.endsWith('Over')
    kind=framing==='General'?(over?'gOver':'general'):framing==='Dillon'?(over?'bOver':'dillon'):(over?'dOver':'dutch')
   }
+  // The General listens before the camera reveals the speaker through the doorway.
+  reaction=!!subject&&kind===cut&&!!framing&&subject!==framing
   shot=kind
   const u=ease((t-start)/(shots[i+1][0]-start)),slide=u-.5
   const yard=t<243.18,office=t>=280&&t<339.21,contest=stage===11,orders=t>339
@@ -162,5 +164,5 @@ export function dialogueDirector(w){
   }
   return true
  }
- return {reset,frame,get shot(){return shot}}
+ return {reset,frame,get shot(){return shot},get reaction(){return reaction}}
 }

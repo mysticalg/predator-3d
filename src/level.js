@@ -426,7 +426,7 @@ function hud(){
  if(noticeTime>0&&stage!==11&&!speak)tip=notice
  txt('tip',tip)
  txt('subtitle',speak&&config.captions?speak.text:'')
- const speaker=config.names&&config.captions&&speak?.text?voiceLabel(speak.focus):''
+ const speaker=config.names&&config.captions&&speak?.text?voiceLabel(speak.focus,cameraMode==='dialogue'&&director.reaction):''
  if($('subtitle').dataset.voice!==speaker)$('subtitle').dataset.voice=speaker
  $('timing').hidden=stage!==11||grip>=1
  if(stage===11){

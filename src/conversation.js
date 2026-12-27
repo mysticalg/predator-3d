@@ -38,6 +38,10 @@ export function briefing(clip,t,id){
  const line=sample(clip.c,clip.jaw,t,true)
  return {...line,caption:line.visible?(localPack()?.briefing[id]?.[line.n]??clip.c[line.n][3]):''}
 }
-export function voiceLabel(label){
- return label==='Captive'?'Hostage':label
+export function voiceLabel(label,offscreen=false){
+ if(label==='Offscreen')return 'Off screen'
+ if(label==='Radio')return 'Radio'
+ if(label==='Captive')return 'Hostage'
+ if(label==='Hunter'&&offscreen)return 'Hunter · mimicry'
+ return label+(offscreen?' · off screen':'')
 }

@@ -207,7 +207,8 @@ function hud(){
  $('scope').hidden=air||g.def.gun!=='binos'||p.zoom<.53
  $('impact').style.opacity=clamp((p.damage||0)*.94+(g.exposure||0)*.718)
  txt('subtitle',talk&&config.captions?s.caption:'')
- const label=talk&&config.names&&config.captions&&s.caption?voiceLabel(s.speaker):''
+ const unseen=cameraType.endsWith('dialogue')&&(s.speaker==='Hunter'&&a.tag!=='question'||s.speaker==='Dutch'&&g.w.sequence&&['blood','spring'].includes(a.tag))
+ const label=talk&&config.names&&config.captions&&s.caption?voiceLabel(s.speaker,unseen):''
  if($('subtitle').dataset.voice!==label)$('subtitle').dataset.voice=label
  txt('statusNote',mix.warning||field?.infrared?mix.warning||'HEAT VISION':g.raceEnd&&!g.finished?'BLAST    '+max(0,g.raceEnd-g.t).toFixed(1)+' s':g.lock?'MOVE   /   LASER LOCK':g.carry?'CARRYING PONCHO':g.mud?'MUD COVER':scan?'NIGHT VISION':'')
  let message=g.label()
